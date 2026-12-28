@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2a5b">
+  <title>سامانه هوشمند رصد و تحلیل رسانه‌ای اشتغال | کمیته امداد امام خمینی (ره)</title>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/snapshot.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2a5b'/%3E%3Cpath d='M14 40l10-12 9 7 12-17 5 4-16 23-9-7-7 8z' fill='%23f5b301'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#view">پرش به محتوای اصلی</a>
+  <div id="app" class="app">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" aria-label="ناوبری اصلی">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="44" height="44"><rect width="64" height="64" rx="14" fill="#f5b301"/><path d="M12 42l11-14 10 8 13-19 6 5-18 26-10-8-8 10z" fill="#0b2a5b"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">رصد رسانه‌ای اشتغال</div>
+          <div class="brand-org">کمیته امداد امام خمینی (ره)</div>
+          <div class="brand-slogan">از رصد اخبار تا تحلیل روایت‌ها</div>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="بستن منو">✕</button>
+      </div>
+      <nav class="nav" id="mainNav">
+        <div class="nav-group">پایش و تحلیل</div>
+        <a href="#/dashboard" data-route="dashboard" class="nav-item"><span class="ni">📊</span><span>داشبورد مدیریتی</span></a>
+        <a href="#/news" data-route="news" class="nav-item"><span class="ni">📰</span><span>اخبار رصدشده</span></a>
+        <a href="#/media" data-route="media" class="nav-item"><span class="ni">🏆</span><span>فعال‌ترین رسانه‌ها</span></a>
+        <a href="#/stance" data-route="stance" class="nav-item"><span class="ni">⚖️</span><span>رویکرد رسانه‌ها</span></a>
+        <a href="#/clusters" data-route="clusters" class="nav-item"><span class="ni">🔗</span><span>اخبار مشترک و رویدادها</span></a>
+        <a href="#/timeline" data-route="timeline" class="nav-item"><span class="ni">📈</span><span>خط زمانی</span></a>
+        <a href="#/wordcloud" data-route="wordcloud" class="nav-item"><span class="ni">☁️</span><span>ابر واژگان</span></a>
+        <a href="#/map" data-route="map" class="nav-item"><span class="ni">🗺️</span><span>نقشه ایران</span></a>
+        <a href="#/topics" data-route="topics" class="nav-item"><span class="ni">🧩</span><span>موضوعات</span></a>
+        <a href="#/network" data-route="network" class="nav-item"><span class="ni">🕸️</span><span>شبکه انتشار</span></a>
+        <a href="#/opportunities" data-route="opportunities" class="nav-item"><span class="ni">🎯</span><span>فرصت‌ها و تهدیدها</span></a>
+        <div class="nav-group">مدیریت و گزارش</div>
+        <a href="#/reports" data-route="reports" class="nav-item"><span class="ni">📑</span><span>گزارش مدیریتی</span></a>
+        <a href="#/bulletins" data-route="bulletins" class="nav-item"><span class="ni">📬</span><span>بولتن‌های خبری</span></a>
+        <a href="#/assistant" data-route="assistant" class="nav-item"><span class="ni">🤖</span><span>دستیار تحلیلی</span></a>
+        <a href="#/sources" data-route="sources" class="nav-item"><span class="ni">⚙️</span><span>مدیریت منابع و رصد</span></a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="sf-row"><span class="dot" id="aiDot"></span><span id="aiLabel">در حال بررسی…</span></div>
+        <div class="sf-note">تحلیل محلی قواعد زبانی همیشه فعال است؛ DeepSeek اختیاری و سمت سرور.</div>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ================= MAIN ================= -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="باز کردن منو">☰</button>
+        <div class="topbar-title">
+          <h1 id="pageTitle">داشبورد مدیریتی</h1>
+          <div class="crumb" id="pageCrumb">سامانه رصد و تحلیل رسانه‌ای اشتغال</div>
+        </div>
+        <div class="topbar-meta">
+          <span class="updated" id="lastUpdated" title="آخرین به‌روزرسانی داده‌ها">آخرین به‌روزرسانی: —</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="btnRefresh" title="به‌روزرسانی نمایش">⟳ به‌روزرسانی</button>
+          <button class="btn btn-ghost" id="btnExportExcel" title="خروجی اکسل داده‌های تحلیلی">⬇ اکسل</button>
+          <button class="btn btn-outline" id="btnReportQuick" title="گزارش مدیریتی">📑 گزارش مدیریتی</button>
+          <button class="btn btn-primary" id="btnIngest">📡 رصد خبری جدید</button>
+        </div>
+      </header>
+
+      <!-- Global filter bar -->
+      <section class="filterbar" id="filterbar" aria-label="فیلترهای سراسری">
+        <div class="fb-row">
+          <div class="fb-group fb-presets" id="presetGroup" role="group" aria-label="بازه زمانی">
+            <button class="chip-btn" data-preset="1">۲۴ ساعت</button>
+            <button class="chip-btn" data-preset="7">۷ روز</button>
+            <button class="chip-btn" data-preset="15">۱۵ روز</button>
+            <button class="chip-btn" data-preset="30">۳۰ روز</button>
+            <button class="chip-btn" data-preset="custom">بازه دلخواه</button>
+          </div>
+          <div class="fb-group fb-custom" id="customRange" hidden>
+            <label>از <input type="date" id="fFrom"></label>
+            <label>تا <input type="date" id="fTo"></label>
+            <span class="hint" id="rangeHint"></span>
+          </div>
+          <div class="fb-spacer"></div>
+          <form class="fb-search" id="searchForm" role="search">
+            <input type="search" id="fQ" placeholder="جست‌وجوی هوشمند در عنوان، خلاصه و متن…" autocomplete="off" aria-label="جست‌وجو">
+            <button class="btn btn-primary btn-sm" type="submit">جست‌وجو</button>
+          </form>
+          <button class="btn btn-ghost btn-sm" id="btnToggleFilters" aria-expanded="false">فیلترهای بیشتر ▾</button>
+        </div>
+        <div class="fb-row fb-more" id="fbMore" hidden>
+          <label class="fb-field"><span>رسانه</span><select id="fSource"><option value="">همه رسانه‌ها</option></select></label>
+          <label class="fb-field"><span>استان</span><select id="fProvince"><option value="">همه استان‌ها</option></select></label>
+          <label class="fb-field"><span>شهرستان</span><select id="fCounty"><option value="">همه شهرستان‌ها</option></select></label>
+          <label class="fb-field"><span>موضوع</span><select id="fTopic"><option value="">همه موضوعات</option></select></label>
+          <label class="fb-field"><span>رویکرد</span><select id="fSentiment"><option value="">همه</option><option value="positive">مثبت</option><option value="negative">منفی</option><option value="neutral">خنثی</option></select></label>
+          <label class="fb-field"><span>وضعیت خبری</span><select id="fStatus"><option value="">همه</option></select></label>
+          <label class="fb-field"><span>سطح ارتباط</span><select id="fRelevance"><option value="">همه سطوح</option></select></label>
+          <label class="fb-field"><span>نوع دسترسی به متن</span><select id="fContent"><option value="">همه</option></select></label>
+        </div>
+        <div class="fb-row fb-active" id="fbActive"></div>
+      </section>
+
+      <!-- Ingest progress banner -->
+      <div id="ingestBanner" class="ingest-banner" hidden></div>
+
+      <main id="view" class="view" tabindex="-1" aria-live="polite">
+        <div class="loading-block"><div class="spinner"></div><p>در حال بارگذاری داده‌ها…</p></div>
+      </main>
+      <footer class="footer">
+        <span>سامانه هوشمند رصد و تحلیل رسانه‌ای اشتغال — کمیته امداد امام خمینی (ره)</span>
+        <span class="sep">|</span>
+        <span>از رصد اخبار تا تحلیل روایت‌ها</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Article drawer -->
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="جزئیات خبر">
+    <div class="drawer-head">
+      <div><div class="drawer-kicker">جزئیات خبر و تحلیل</div><h2 id="drawerTitle">—</h2></div>
+      <button class="icon-btn" id="drawerClose" aria-label="بستن">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- Generic modal -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><h3 id="modalTitle">—</h3><button class="icon-btn" id="modalClose" aria-label="بستن">✕</button></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <!-- نسخه آفلاین HTML: کتابخانه‌ها، هسته برنامه، صفحات و در پایان لایه سازگاری آفلاین (snapshot) -->
+  <script src="vendor/echarts.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/pages-core.js"></script>
+  <script src="js/pages-analysis.js"></script>
+  <script src="js/pages-tools.js"></script>
+  <script src="js/snapshot-data.js"></script>
+  <script src="js/snapshot.js"></script>
+</body>
+</html>
